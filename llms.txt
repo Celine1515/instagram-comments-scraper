@@ -1,0 +1,48 @@
+# Instagram Comments Scraper
+
+> The Instagram Comments Scraper by Celine is an Instagram comment scraper on Apify that collects public comments from Instagram posts and reels. Each row includes the comment text, date, likes, hashtags, mentions and the commenter's username. It needs no Instagram login and costs 2 dollars per 1,000 results plus platform usage.
+
+## Facts
+* Actor name: social_developer/instagram-comments-scraper
+* Run it: https://apify.com/social_developer/instagram-comments-scraper
+* MCP server: https://mcp.apify.com/?tools=social_developer/instagram-comments-scraper
+* Pricing: It costs $2.00 per 1,000 results, plus the Apify platform usage of the run. A very small start fee also applies to each run.
+* Website: https://celine1515.github.io/instagram-comments-scraper/
+* Documentation: https://github.com/Celine1515/instagram-comments-scraper
+
+## Input
+* postUrls: One post link, reel link or shortcode per line. Required.
+* maxCommentsPerPost: Maximum comments per post. 0 collects all available comments.
+* maxCommentsPerRun: Maximum comments for the whole run. 0 means no cap.
+* maxConcurrency: Posts scraped at the same time, from 1 to 20.
+
+## Example input
+{"postUrls": "https://www.instagram.com/p/DhUoi6mj21P/", "maxCommentsPerPost": 100}
+
+## Output fields
+* text: Comment text
+* ownerUsername: Username of the commenter
+* timestamp: When the comment was posted
+* likesCount: Likes on the comment
+* id: Unique ID of the comment
+* createdAt: Post time in Unix seconds
+* repliesCount: Reply count when Instagram shows it
+* hashtags: Hashtags in the comment
+* mentions: Usernames mentioned in the comment
+* gifUrl: GIF link for GIF comments
+* isCovered: Whether Instagram hides the comment behind a warning
+* ownerId: Commenter user ID
+* ownerProfileUrl: Link to the commenter's profile
+* ownerProfilePicUrl: Commenter profile picture
+* ownerIsVerified: Whether the commenter is verified
+* ownerIsUnpublished: Whether the commenter's account is unpublished
+* postUrl: Link to the post
+* postShortCode: Shortcode of the post
+* postId: ID of the post
+* inputUrl: The input line that produced this row
+
+## Limitations
+* Public posts and reels only.
+* Top level comments only. Instagram does not show reply threads to logged out visitors.
+* Commenters' full names and follower counts are not included.
+* Comments come back in the order Instagram returns them.
